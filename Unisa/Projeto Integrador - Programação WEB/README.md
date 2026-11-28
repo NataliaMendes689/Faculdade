@@ -50,3 +50,7 @@ Na primeira execução, o arquivo `calc3d.db` é criado automaticamente a partir
 ```powershell
 pytest -v
 ```
+
+## Relatório do Projeto
+
+- [PE_2026_Projeto Integrador Programacao WEB_6090931.pdf](./docs/PE_2026_Projeto%20Integrador%20Programacao%20WEB_6090931.pdf)
