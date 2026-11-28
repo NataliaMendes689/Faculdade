@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% block title %}Cadastro de Produto — Calc3D{% endblock %}
+
+{% block content %}
+<header class="page-header">
+  <h1>Cadastro de Produto</h1>
+  <div class="info-banner">
+    <span class="banner-icon">⚙</span>
+    <span>Lembrete: Preencha os detalhes do produto para calcular os custos exatos (filamento, energia, depreciação e embalagem) com base nos parâmetros configurados.</span>
+  </div>
+</header>
+
+<section class="panel-card">
+  <form id="form-produto" class="produto-layout">
+    <input type="hidden" id="produto-id" value="">
+
+    <div class="produto-fields">
+      <div class="form-grid-2">
+        <div class="field-group">
+          <label for="prod-nome">Nome do produto</label>
+          <input type="text" id="prod-nome" placeholder="Ex.: Suporte de Fone Coelho" required>
+        </div>
+
+        <div class="field-group">
+          <label for="prod-categoria">Categoria</label>
+          <select id="prod-categoria" required>
+            <option value="">Selecione...</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="prod-peso">Peso do produto (g)</label>
+          <input type="number" step="0.01" min="0" id="prod-peso" placeholder="Ex.: 60" required>
+        </div>
+
+        <div class="field-group">
+          <label for="prod-tempo">Tempo de impressão (h)</label>
+          <input type="number" step="0.01" min="0" id="prod-tempo" placeholder="Ex.: 2.5" required>
+        </div>
+
+        <div class="field-group">
+          <label for="prod-preco-atual">Preço de venda atual (R$)</label>
+          <input type="number" step="0.01" min="0" id="prod-preco-atual" placeholder="Ex.: 29.90" value="0">
+        </div>
+
+        <div class="field-group">
+          <label for="prod-descricao">Descrição</label>
+          <input type="text" id="prod-descricao" placeholder="Cor, acabamento ou lote">
+        </div>
+      </div>
+    </div>
+
+    <div class="produto-preview">
+      <div class="preview-cards-2">
+        <div class="calc-box">
+          <span class="calc-label">Custo de filamento (R$)</span>
+          <strong class="calc-val" id="prev-filamento">R$ ---</strong>
+        </div>
+        <div class="calc-box">
+          <span class="calc-label">Custo de energia (R$)</span>
+          <strong class="calc-val" id="prev-energia">R$ ---</strong>
+        </div>
+        <div class="calc-box">
+          <span class="calc-label">Depreciação (R$)</span>
+          <strong class="calc-val" id="prev-depreciacao">R$ ---</strong>
+        </div>
+        <div class="calc-box">
+          <span class="calc-label">Embalagem (R$)</span>
+          <strong class="calc-val" id="prev-embalagem">R$ ---</strong>
+        </div>
+      </div>
+
+      <div class="calc-box calc-box-highlight">
+        <span class="calc-label">Custo total de produção (R$)</span>
+        <strong class="calc-val" id="prev-total">R$ ---</strong>
+        <small class="calc-sub" id="prev-sugerido">Preço sugerido (3×): R$ ---</small>
+      </div>
+
+      <div class="form-actions right">
+        <button type="button" id="btn-limpar-produto" class="btn btn-secondary">Limpar campos</button>
+        <button type="button" id="btn-calcular-custo" class="btn btn-outline">Calcular custo</button>
+        <button type="submit" id="btn-salvar-produto" class="btn btn-primary">Salvar produto</button>
+      </div>
+    </div>
+  </form>
+</section>
+
+<section class="panel-card">
+  <div class="section-head">
+    <h2>Produtos Cadastrados</h2>
+    <span class="badge-count" id="produtos-count">0 itens</span>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Produto</th>
+          <th>Categoria</th>
+          <th>Peso (g)</th>
+          <th>Tempo (h)</th>
+          <th>Custo Total</th>
+          <th>Venda Atual</th>
+          <th>Lucro</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody id="produtos-tbody">
+        <tr><td colspan="8" class="empty-cell">Carregando produtos...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    if (window.Calc3D && window.Calc3D.initProdutos) {
+      window.Calc3D.initProdutos();
+    }
+  });
+</script>
+{% endblock %}

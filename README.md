@@ -1,15 +1,16 @@
 # Faculdade
 
 Coursework from the Technology Degree in Analysis and Systems Development at
-Faculdade de Tecnologia de Sorocaba.
+Faculdade de Tecnologia de Sorocaba and Universidade Santo Amaro (UNISA).
 
-Four disciplines, three languages, kept as a record of the path rather than as
-finished products.
+Five disciplines across two institutions and four languages, kept as a record of
+the path rather than as finished products.
 
 [![ci](https://github.com/NataliaMendes689/Faculdade/actions/workflows/ci.yml/badge.svg)](https://github.com/NataliaMendes689/Faculdade/actions/workflows/ci.yml)
 ![C](https://img.shields.io/badge/C-A8B9CC?style=flat-square&logo=c&logoColor=black)
 ![C#](https://img.shields.io/badge/C%23-512BD4?style=flat-square)
 ![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
 
 ## Contents
 
@@ -47,6 +48,16 @@ classes and attributes, constructors, `this`, binary association, generalisation
 specialisation both with and without polymorphism, `ArrayList`, and two graded
 assignments.
 
+### `Unisa/Projeto Integrador - Programação WEB`
+
+A full-stack web application (**Calc3D**) built with Python (Flask), SQLite,
+HTML5, CSS3 and vanilla JavaScript for a 3D-printing microenterprise. It manages
+fixed machine and material parameters alongside a normalised product catalogue,
+calculates filament, electricity, hourly printer depreciation, packaging and
+marketplace fees, persists price-profit simulations, renders a live dashboard and
+exports filterable profitability reports to CSV — backed by a `pytest` suite
+covering domain logic and REST endpoints.
+
 ## Running it
 
 **C** — any C99 compiler:
@@ -65,6 +76,24 @@ dotnet run --project Atividade\ 3/PCalcIMC/PCalcIMC/PCalcIMC.csproj
 
 ```bash
 javac -d out src/**/*.java && java -cp out Main
+```
+
+**Python (Flask)** — create a virtual environment, install dependencies and start the
+web app:
+
+```bash
+cd "Unisa/Projeto Integrador - Programação WEB"
+python -m venv .venv
+# Windows (PowerShell): .\.venv\Scripts\Activate.ps1
+# Linux/macOS: source .venv/bin/activate
+pip install -r requirements.txt
+python app.py
+```
+
+Run the automated test suite with:
+
+```bash
+pytest -v
 ```
 
 ## A note on the C# section

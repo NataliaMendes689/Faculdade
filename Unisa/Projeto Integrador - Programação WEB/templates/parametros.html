@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}Parâmetros de Custo — Calc3D{% endblock %}
+
+{% block content %}
+<header class="page-header">
+  <h1>Parâmetros de Custo</h1>
+  <div class="info-banner">
+    <span class="banner-icon">⚙</span>
+    <span>Utilize estes valores base para calcular automaticamente os custos, depreciação da máquina e lucros dos produtos impressos em 3D.</span>
+  </div>
+</header>
+
+<section class="panel-card">
+  <form id="form-parametros" class="form-grid-2">
+    <div class="field-group">
+      <label for="valor_impressora">Valor da impressora (R$)</label>
+      <div class="input-prefix">
+        <span>R$</span>
+        <input type="number" step="0.01" min="0" id="valor_impressora" name="valor_impressora" required>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label for="custo_filamento_kg">Custo médio do filamento (R$/kg)</label>
+      <div class="input-prefix">
+        <span>R$</span>
+        <input type="number" step="0.01" min="0" id="custo_filamento_kg" name="custo_filamento_kg" required>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label for="vida_util_horas">Vida útil da impressora (horas)</label>
+      <div class="input-prefix">
+        <span>h</span>
+        <input type="number" step="1" min="1" id="vida_util_horas" name="vida_util_horas" required>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label for="custo_embalagem">Custo de embalagem por unidade (R$)</label>
+      <div class="input-prefix">
+        <span>R$</span>
+        <input type="number" step="0.01" min="0" id="custo_embalagem" name="custo_embalagem" required>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label for="custo_kwh">Custo da energia (R$/kWh)</label>
+      <div class="input-prefix">
+        <span>R$</span>
+        <input type="number" step="0.0001" min="0" id="custo_kwh" name="custo_kwh" required>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label for="taxa_marketplace_pct">Taxa do marketplace (%)</label>
+      <div class="input-prefix">
+        <span>%</span>
+        <input type="number" step="0.01" min="0" max="99.9" id="taxa_marketplace_pct" name="taxa_marketplace_pct" required>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label for="potencia_watts">Potência da impressora (W)</label>
+      <div class="input-prefix">
+        <span>W</span>
+        <input type="number" step="1" min="0" id="potencia_watts" name="potencia_watts" required>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label for="multiplicador_sugestao">Multiplicador de preço sugerido (x)</label>
+      <div class="input-prefix">
+        <span>×</span>
+        <input type="number" step="0.1" min="1" id="multiplicador_sugestao" name="multiplicador_sugestao" required>
+      </div>
+    </div>
+
+    <div class="full-span taxas-resumo">
+      <div class="taxa-pill">
+        <span>Filamento por grama</span>
+        <strong id="taxa-grama">R$ 0,0000/g</strong>
+      </div>
+      <div class="taxa-pill">
+        <span>Energia por hora</span>
+        <strong id="taxa-energia">R$ 0,0000/h</strong>
+      </div>
+      <div class="taxa-pill">
+        <span>Depreciação por hora</span>
+        <strong id="taxa-depreciacao">R$ 0,0000/h</strong>
+      </div>
+    </div>
+
+    <div class="full-span form-actions">
+      <button type="submit" class="btn btn-primary">Salvar parâmetros</button>
+      <button type="button" id="btn-cancelar-parametros" class="btn btn-secondary">Cancelar</button>
+    </div>
+  </form>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    if (window.Calc3D && window.Calc3D.initParametros) {
+      window.Calc3D.initParametros();
+    }
+  });
+</script>
+{% endblock %}

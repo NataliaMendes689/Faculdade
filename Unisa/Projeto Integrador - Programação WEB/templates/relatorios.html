@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}Relatório de Produtos e Lucros — Calc3D{% endblock %}
+
+{% block content %}
+<header class="page-header">
+  <h1>Relatório de Produtos e Lucros</h1>
+</header>
+
+<section class="kpi-grid">
+  <article class="kpi-card">
+    <div class="kpi-label">
+      <span class="kpi-icon kpi-icon-neutral">📦</span>
+      <span>Total de produtos filtrados</span>
+    </div>
+    <strong class="kpi-value" id="rel-total">--</strong>
+  </article>
+
+  <article class="kpi-card">
+    <div class="kpi-label">
+      <span class="kpi-icon kpi-icon-success">💲</span>
+      <span>Produtos lucrativos</span>
+    </div>
+    <strong class="kpi-value text-success" id="rel-lucrativos">--</strong>
+  </article>
+
+  <article class="kpi-card">
+    <div class="kpi-label">
+      <span class="kpi-icon kpi-icon-danger">⚠</span>
+      <span>Produtos com prejuízo</span>
+    </div>
+    <strong class="kpi-value text-danger" id="rel-prejuizo">--</strong>
+  </article>
+
+  <article class="kpi-card">
+    <div class="kpi-label">
+      <span class="kpi-icon kpi-icon-gold">💰</span>
+      <span>Lucro total estimado</span>
+    </div>
+    <strong class="kpi-value" id="rel-lucro-total">--</strong>
+  </article>
+</section>
+
+<section class="panel-card">
+  <div class="filter-bar">
+    <input type="search" id="filtro-busca" placeholder="Buscar por nome do produto...">
+
+    <select id="filtro-categoria">
+      <option value="">Todas as categorias</option>
+    </select>
+
+    <select id="filtro-ordenar">
+      <option value="nome_asc">Ordenar: Nome (A–Z)</option>
+      <option value="lucro_desc">Ordenar: Maior lucro</option>
+      <option value="lucro_asc">Ordenar: Menor lucro</option>
+      <option value="custo_desc">Ordenar: Maior custo</option>
+    </select>
+
+    <label class="checkbox-pill">
+      <input type="checkbox" id="filtro-apenas-prejuizo">
+      <span>Mostrar apenas com lucro negativo</span>
+    </label>
+
+    <a href="/api/relatorio/csv" id="btn-exportar-csv" class="btn btn-outline">Exportar CSV</a>
+  </div>
+
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Produto</th>
+          <th>Categoria</th>
+          <th>Custo Total (R$)</th>
+          <th>Preço de Venda (R$)</th>
+          <th>Taxa Marketplace (R$)</th>
+          <th>Lucro por Unidade (R$)</th>
+          <th>Margem</th>
+        </tr>
+      </thead>
+      <tbody id="relatorio-tbody">
+        <tr><td colspan="7" class="empty-cell">Carregando relatório...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    if (window.Calc3D && window.Calc3D.initRelatorios) {
+      window.Calc3D.initRelatorios();
+    }
+  });
+</script>
+{% endblock %}

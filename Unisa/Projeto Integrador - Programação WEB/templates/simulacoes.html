@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block title %}Simulação de Preço e Lucro — Calc3D{% endblock %}
+
+{% block content %}
+<header class="page-header">
+  <h1>Simulação de Preço e Lucro</h1>
+  <div class="info-banner">
+    <span class="banner-icon">⚙</span>
+    <span>Lembrete: Selecione um produto e informe o preço de venda desejado para calcular a taxa do marketplace, o valor líquido e a rentabilidade.</span>
+  </div>
+</header>
+
+<section class="panel-card">
+  <form id="form-simulacao" class="sim-layout">
+    <div class="sim-inputs">
+      <div class="field-group">
+        <label for="sim-produto">Selecionar Produto</label>
+        <select id="sim-produto" required>
+          <option value="">Selecione um produto...</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label for="sim-preco">Preço de Venda (R$)</label>
+        <div class="input-prefix">
+          <span>R$</span>
+          <input type="number" step="0.01" min="0" id="sim-preco" placeholder="Ex.: 25.00" required>
+        </div>
+      </div>
+
+      <div class="sim-product-meta" id="sim-product-meta">
+        <span>Peso: -- g</span>
+        <span>Tempo: -- h</span>
+        <span>Sugerido: R$ --</span>
+      </div>
+    </div>
+
+    <div class="sim-outputs">
+      <div class="calc-box">
+        <span class="calc-label">Custo total de produção (R$)</span>
+        <strong class="calc-val" id="sim-custo-total">R$ ---</strong>
+      </div>
+
+      <div class="calc-box">
+        <span class="calc-label">Taxa do marketplace (<span id="sim-taxa-pct">--</span>%)</span>
+        <strong class="calc-val" id="sim-taxa-valor">R$ ---</strong>
+      </div>
+
+      <div class="calc-box">
+        <span class="calc-label">Valor líquido recebido (R$)</span>
+        <strong class="calc-val" id="sim-liquido">R$ ---</strong>
+      </div>
+
+      <div class="calc-box calc-box-highlight" id="sim-lucro-box">
+        <span class="calc-label">Lucro estimado (R$)</span>
+        <strong class="calc-val" id="sim-lucro">R$ ---</strong>
+        <small class="calc-sub" id="sim-margem">Margem sobre venda: --%</small>
+      </div>
+
+      <div class="form-actions right">
+        <button type="button" id="btn-limpar-sim" class="btn btn-secondary">Limpar</button>
+        <button type="button" id="btn-calcular-sim" class="btn btn-outline">Calcular lucro</button>
+        <button type="submit" id="btn-salvar-sim" class="btn btn-primary">Salvar simulação</button>
+      </div>
+    </div>
+  </form>
+</section>
+
+<section class="panel-card">
+  <div class="section-head">
+    <h2>Histórico de Simulações Salvas</h2>
+    <span class="badge-count" id="sims-count">0 registros</span>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Produto</th>
+          <th>Custo Total</th>
+          <th>Preço Simulado</th>
+          <th>Taxa</th>
+          <th>Líquido</th>
+          <th>Lucro</th>
+          <th>Margem</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody id="simulacoes-tbody">
+        <tr><td colspan="8" class="empty-cell">Carregando histórico...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    if (window.Calc3D && window.Calc3D.initSimulacoes) {
+      window.Calc3D.initSimulacoes();
+    }
+  });
+</script>
+{% endblock %}
