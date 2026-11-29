@@ -3,8 +3,8 @@
 Coursework from the Technology Degree in Analysis and Systems Development at
 Faculdade de Tecnologia de Sorocaba and Universidade Santo Amaro (UNISA).
 
-Five disciplines across two institutions and four languages, kept as a record of
-the path rather than as finished products.
+Five disciplines across two institutions and four languages, kept alongside modern
+engineering rewrites (`revisitado/` and `melhorando-repos/`) with automated tests and CI.
 
 [![ci](https://github.com/NataliaMendes689/Faculdade/actions/workflows/ci.yml/badge.svg)](https://github.com/NataliaMendes689/Faculdade/actions/workflows/ci.yml)
 ![C](https://img.shields.io/badge/C-A8B9CC?style=flat-square&logo=c&logoColor=black)
@@ -17,8 +17,10 @@ the path rather than as finished products.
 ### `Estrutura de Dados - C`
 
 A player-ranking system built on structs: registration, scoring, date handling,
-sorting and searching, with the interface split across a header and its
-implementation.
+sorting and searching, with the interface split across a header and its implementation.
+
+- [`revisitado/`](Estrutura%20de%20Dados%20-%20C/revisitado/): Opaque C17 `Min-Heap` leaderboard with line-buffered I/O, leap-year date validation, and `valgrind`-verified tests.
+- [`melhorando-repos/`](Estrutura%20de%20Dados%20-%20C/melhorando-repos/): Hybrid **FNV-1a Open-Addressing Hash Table + Bounded Binary Min-Heap** Top-K ranking engine enabling `O(1)` lookup, score update, and deletion alongside `O(log K)` eviction, automatic tombstone rehashing, and a 1,000-player stress suite under `gcc -Werror` and `valgrind`.
 
 ### `Linguagem de Programação I - C`
 
@@ -34,6 +36,7 @@ Thirty-three programs organised by topic, in the order the subject was taught:
 | `6. Struct` | records |
 | `7. Ponteiros` | pointers |
 | `8. Ordenação e Pesquisa` | sorting and searching |
+| [`melhorando-repos/`](Linguagem%20de%20Programação%20I%20-%20C/melhorando-repos/) | Modular **C17** library unifying integer-cent banking ledgers, safe ciphers/strings, heap matrices + knight moves, and generic `void *` MergeSort (`O(n log n)`) + binary search, verified with unit tests and `valgrind` |
 
 ### `Linguagem de Programação II - C#`
 
@@ -41,12 +44,18 @@ Eleven Windows Forms projects on .NET 5 — nine assignments, an extras folder a
 exam. Volume calculator, simple calculator, BMI, triangle classification, discount
 calculation, classes and methods, and the later assignments that put them together.
 
+- [`revisitado/`](Linguagem%20de%20Programação%20II%20-%20C%23/revisitado/): Polymorphic `.NET 10` `Payroll` domain (`decimal` precision, read-only invariants, injectable reference date, `PayrollRun`) with 24 xUnit tests.
+- [`melhorando-repos/`](Linguagem%20de%20Programação%20II%20-%20C%23/melhorando-repos/): `.NET 10` `Toolkit` library (`Nullable=enable`, `WarningsAsErrors=nullable`) modernizing geometry, calculator history, WHO BMI classification, composable `IDiscountPolicy` strategies, `ReadOnlySpan<char>` text utilities, numeric statistics, and `Result<T>` error handling — backed by 13 xUnit `[Fact]`/`[Theory]` tests.
+
 ### `Programação Orientada a Objetos - Java`
 
 Eighteen NetBeans projects working through object orientation step by step:
 classes and attributes, constructors, `this`, binary association, generalisation and
 specialisation both with and without polymorphism, `ArrayList`, and two graded
 assignments.
+
+- [`revisitado/`](Programação%20Orientada%20a%20Objetos%20-%20Java/revisitado/): Java 21 `Enrollment` domain (sealed `Person`, `BigDecimal`, `LocalDate`, `PassingPolicy`, defensive collections) with 19 JUnit 5 tests.
+- [`melhorando-repos/`](Programação%20Orientada%20a%20Objetos%20-%20Java/melhorando-repos/): Advanced **Java 21** OOP suite (`-Xlint:all -Werror`, JUnit 5) featuring `Money` (`BigDecimal`), real Mod-11 CPF/CNPJ validation (`DocumentId`), sealed hierarchies with exhaustive pattern-matching `switch` (`TaxPayer`, `Shape`, `BankAccount`), fixed-`Clock` banking statements, and `HotelRoom` reservation lifecycle.
 
 ### `Unisa/Projeto Integrador - Programação WEB`
 
@@ -60,39 +69,37 @@ covering domain logic and REST endpoints.
 
 ## Running it
 
-**C** — any C99 compiler:
+**C (`revisitado` & `melhorando-repos`)** — GCC/Clang C17 + Valgrind:
 
 ```bash
-gcc programa.c -o programa && ./programa
+make -C "Linguagem de Programação I - C/melhorando-repos" test memcheck
+make -C "Estrutura de Dados - C/revisitado" test memcheck
+make -C "Estrutura de Dados - C/melhorando-repos" test memcheck
 ```
 
-**C#** — the projects target .NET 5 Windows Forms. On a current SDK, retarget first:
+**C# (.NET 10)** — build with `-warnaserror` and run xUnit suites:
 
 ```bash
-dotnet run --project Atividade\ 3/PCalcIMC/PCalcIMC/PCalcIMC.csproj
+dotnet test "Linguagem de Programação II - C#/revisitado/Payroll.slnx" -c Release
+dotnet test "Linguagem de Programação II - C#/melhorando-repos/Toolkit.slnx" -c Release
 ```
 
-**Java** — NetBeans projects, or from the command line:
+**Java (JDK 21 / Maven)** — compiled with `-Xlint:all -Werror`:
 
 ```bash
-javac -d out src/**/*.java && java -cp out Main
+mvn -B -f "Programação Orientada a Objetos - Java/revisitado/pom.xml" test
+mvn -B -f "Programação Orientada a Objetos - Java/melhorando-repos/pom.xml" test
 ```
 
-**Python (Flask)** — create a virtual environment, install dependencies and start the
-web app:
+**Python (Flask)** — create a virtual environment, install dependencies and start the web app or run tests:
 
 ```bash
 cd "Unisa/Projeto Integrador - Programação WEB"
 python -m venv .venv
 # Windows (PowerShell): .\.venv\Scripts\Activate.ps1
 # Linux/macOS: source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements.txt pytest
 python app.py
-```
-
-Run the automated test suite with:
-
-```bash
 pytest -v
 ```
 
@@ -106,10 +113,9 @@ inside a compressed file.
 
 ## Continuous integration
 
-Three of the four disciplines have a `revisitado/` folder holding a modern take on
-one of their exercises, and those are the only parts of the repository that build. CI covers all
-three on every push: the C leaderboard under gcc with `-Wall -Wextra -Wpedantic
--Wshadow -Wconversion` and again under valgrind, the C# payroll on .NET 10 with
-warnings as errors, and the Java enrolment domain on JDK 21 with `-Xlint:all
--Werror`. A fourth job refuses archives and build output, so the unpacking done here
-cannot be undone by a later commit.
+Every discipline now has automated CI validation on push and pull request across
+9 jobs: both C17 `revisitado/` and `melhorando-repos/` suites under `gcc -Werror` and
+`valgrind`, both C# `.NET 10` solutions (`Payroll` and `Toolkit`) with warnings as
+errors, both Java 21 Maven domains (`Enrollment` and `oop-advanced`) with
+`-Xlint:all -Werror`, the UNISA Flask `pytest` suite, and the `hygiene` job refusing
+committed archives or build artifacts.
