@@ -1,5 +1,7 @@
 # Calc3D — Sistema Web para Cálculo de Custo e Lucro em Produção com Impressão 3D
 
+![Calc3D Web](../../docs/capas/09-calc3d-flask-python.png)
+
 Aplicação web desenvolvida para o **Projeto Integrador: Programação WEB** (UNISA — Curso Superior de Tecnologia em Análise e Desenvolvimento de Sistemas), dando continuidade ao estudo de caso em microempreendimento de impressão 3D com persistência em banco de dados relacional.
 
 ## Tecnologias Utilizadas

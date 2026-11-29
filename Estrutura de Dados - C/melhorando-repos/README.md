@@ -1,5 +1,7 @@
 # Estrutura de Dados (C) — `melhorando-repos`
 
+![Top-K Engine C17](../../docs/capas/10-estrutura-dados-c17-topk.png)
+
 Advanced **C17** Top-K leaderboard engine combining a bounded **Binary Min-Heap** with an **open-addressing FNV-1a Hash Table** (with tombstones and automatic rehashing), zero-leak memory management, and strict `-Wall -Wextra -Wpedantic -Wshadow -Wconversion -Werror` compilation.
 
 ```bash

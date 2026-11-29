@@ -1,5 +1,7 @@
 # Linguagem de Programação II (C#) — `melhorando-repos`
 
+![Payroll & Toolkit](../../docs/capas/12-dotnet10-payroll-toolkit.png)
+
 Clean, testable **.NET 10** library (`Nullable=enable`, `WarningsAsErrors=nullable`) modernizing all the non-payroll WinForms exercises (`Atividade 1`–`9` & `Prova`) alongside [`../revisitado/`](../revisitado/).
 
 ```bash

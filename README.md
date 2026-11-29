@@ -12,6 +12,25 @@ engineering rewrites (`revisitado/` and `melhorando-repos/`) with automated test
 ![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
 
+## Featured Highlights
+
+<table>
+  <tr>
+    <td width="33%" align="center">
+      <a href="Unisa/Projeto%20Integrador%20-%20Programação%20WEB/"><img src="docs/capas/09-calc3d-flask-python.png" width="100%" alt="Calc3D Web" /></a><br/>
+      <b>Calc3D Web</b> — Python, Flask, SQLite &amp; Pytest
+    </td>
+    <td width="33%" align="center">
+      <a href="Estrutura%20de%20Dados%20-%20C/melhorando-repos/"><img src="docs/capas/10-estrutura-dados-c17-topk.png" width="100%" alt="Top-K Engine C17" /></a><br/>
+      <b>Top-K Engine C17</b> — FNV-1a Hash + Min-Heap
+    </td>
+    <td width="33%" align="center">
+      <a href="Linguagem%20de%20Programação%20II%20-%20C%23/melhorando-repos/"><img src="docs/capas/12-dotnet10-payroll-toolkit.png" width="100%" alt="Payroll &amp; Toolkit" /></a><br/>
+      <b>Payroll &amp; Toolkit</b> — .NET 10, Clean Domain &amp; xUnit
+    </td>
+  </tr>
+</table>
+
 ## Contents
 
 ### `Estrutura de Dados - C`
